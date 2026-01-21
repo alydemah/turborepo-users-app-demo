@@ -128,7 +128,7 @@ export interface PaginatedResponse<T> {
 
 
 export const DEFAULT_PAGE = 1;
-export const DEFAULT_LIMIT = 50;
+export const DEFAULT_LIMIT = 25;
 
 export const API_VERSION = "1.0.0";
 

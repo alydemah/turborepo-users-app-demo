@@ -14,10 +14,10 @@ export class UsersService {
   /**
    * GET /users - fetch paginated users
    * @param page Page number (default: 1)
-   * @param limit Items per page (default: 50)
+   * @param limit Items per page (default: 25)
    */
   getUsers(
-    page: number = DEFAULT_PAGE,
+    page: number = DEFAULT_PAGE, 
     limit: number = DEFAULT_LIMIT,
   ): Observable<PaginatedResponse<UserDto>> {
     const params = new HttpParams()
