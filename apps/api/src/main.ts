@@ -18,7 +18,7 @@ async function bootstrap() {
     });
 
     const configService = app.get(ConfigService);
-    const port = configService.get<number>('app.port', 3000);
+    const port = configService.get<number>('app.port', 3001);
     const nodeEnv = configService.get<string>('app.env', 'development');
     const apiPrefix = configService.get<string>('app.apiPrefix', 'api');
     const appName = configService.get<string>('app.name', 'TaskAPI');
