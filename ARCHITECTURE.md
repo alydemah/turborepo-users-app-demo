@@ -61,6 +61,7 @@ User data is stored in `apps/api/data/users.json`. The service reads/writes to t
 - Used `superRefine` for conditional validation to keep all logic in one schema
 - Shared package has no build step to simplify development workflow
 - API serves as single source of truth, handling inconsistent data from the JSON file
+- Used SWC compiler with NestJS for faster builds
 
 ## Limitations
 
@@ -74,3 +75,5 @@ User data is stored in `apps/api/data/users.json`. The service reads/writes to t
 - Angualar app needs proper environment configuration for production builds
 - Shared eslint config not yet utilized across apps
 - Shared base typescript config not yet utilized across apps
+- Web app apply general styles and improve responsiveness
+- No api error interceptor 
