@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "ngnew211": {
+    "web": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "ngnew211:build:production"
+              "buildTarget": "web:build:production"
             },
             "development": {
-              "buildTarget": "ngnew211:build:development"
+              "buildTarget": "web:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -1,0 +1,94 @@
+<div class="user-list-container">
+  <div class="page-layout">
+
+
+
+    <!-- User Create/Update Form -->
+    <aside class="form-panel">
+      <app-user-create-update-form (userCreated)="reloadUsers()" />
+    </aside>
+
+    <!-- User List Panel -->
+    <main class="list-panel">
+      <header class="user-list-header">
+        <h1>Users</h1>
+
+        <!-- Search Input -->
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search by name</mat-label>
+          <input
+            matInput
+            [ngModel]="searchQuery()"
+            (ngModelChange)="onSearchChange($event)"
+            placeholder="Search users..."
+          />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </header>
+
+      <!-- Loading Spinner -->
+      @if (loading()) {
+        <div class="loading-container">
+          <mat-spinner diameter="48"></mat-spinner>
+        </div>
+      }
+
+      <!-- Error State -->
+      @if (error()) {
+        <div class="error-container">
+          <mat-icon>error_outline</mat-icon>
+          <p>{{ error() }}</p>
+        </div>
+      }
+
+      <!-- Table -->
+      @if (!loading() && !error()) {
+        <table mat-table [dataSource]="filteredUsers()" class="users-table">
+          <!-- ID Column -->
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let user">{{ user.id }}</td>
+          </ng-container>
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let user">
+              {{ user.firstName }} {{ user.lastName }}
+            </td>
+          </ng-container>
+
+          <!-- Email Column -->
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let user">{{ user.email || '—' }}</td>
+          </ng-container>
+
+          <!-- Role Column -->
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Role</th>
+            <td mat-cell *matCellDef="let user">{{ user.role }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let user; columns: displayedColumns"
+            (click)="onRowClick(user)"
+            class="clickable-row"
+          ></tr>
+        </table>
+
+        <!-- Paginator -->
+        <mat-paginator
+          [length]="totalItems()"
+          [pageSize]="limit()"
+          [pageIndex]="page() - 1"
+          [pageSizeOptions]="[10, 25, 50, 100]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons
+        ></mat-paginator>
+      }
+    </main>
+  </div>
+</div>

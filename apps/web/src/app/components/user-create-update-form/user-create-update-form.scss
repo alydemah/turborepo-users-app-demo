@@ -1,0 +1,35 @@
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 400px;
+
+  h2 {
+    margin: 0 0 16px;
+    color: var(--mat-sys-on-surface);
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  .required {
+    color: var(--mat-sys-error, #d32f55);
+  }
+
+  .form-actions {
+    
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+
+    button {
+      min-width: 100px;
+    }
+
+    mat-spinner {
+      display: inline-block;
+    }
+  }
+}

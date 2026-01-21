@@ -1,0 +1,81 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="user-form">
+  <h2>Create New User</h2>
+
+  <mat-form-field appearance="outline">
+    <mat-label>First Name</mat-label>
+    <input matInput formControlName="firstName" placeholder="Enter first name" />
+    @if (hasError('firstName')) {
+      <mat-error>{{ getError('firstName') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Last Name</mat-label>
+    <input matInput formControlName="lastName" placeholder="Enter last name" />
+    @if (hasError('lastName')) {
+      <mat-error>{{ getError('lastName') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" type="email" placeholder="Enter email" />
+    @if (hasError('email')) {
+      <mat-error>{{ getError('email') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Role</mat-label>
+    <mat-select formControlName="role">
+      @for (role of roles; track role) {
+        <mat-option [value]="role">{{ role | titlecase }}</mat-option>
+      }
+    </mat-select>
+    <mat-hint>
+      @if (isBirthDateRequired()) {
+        Requires phone and birth date
+      } @else if (isPhoneRequired()) {
+        Requires phone number
+      }
+    </mat-hint>
+  </mat-form-field>
+
+  <!-- Phone Number (shown for admin and editor) -->
+  @if (isPhoneRequired()) {
+    <mat-form-field appearance="outline">
+      <mat-label>Phone Number <span class="required">*</span></mat-label>
+      <input matInput formControlName="phoneNumber" placeholder="Enter phone number" />
+      @if (hasError('phoneNumber')) {
+        <mat-error>{{ getError('phoneNumber') }}</mat-error>
+      }
+    </mat-form-field>
+  }
+
+  <!-- Birth Date (shown for admin only) -->
+  @if (isBirthDateRequired()) {
+    <mat-form-field appearance="outline">
+      <mat-label>Birth Date <span class="required">*</span></mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="birthDate" placeholder="Select date" />
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      @if (hasError('birthDate')) {
+        <mat-error>{{ getError('birthDate') }}</mat-error>
+      }
+    </mat-form-field>
+  }
+
+  <!-- Actions -->
+  <div class="form-actions">
+    <button mat-stroked-button type="button" (click)="onReset()" [disabled]="submitting()">
+      Reset
+    </button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="submitting() || !formValid()">
+      @if (submitting()) {
+        <mat-spinner diameter="20"></mat-spinner>
+      } @else {
+        Create User
+      }
+    </button>
+  </div>
+</form>
