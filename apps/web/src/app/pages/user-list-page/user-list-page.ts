@@ -7,8 +7,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { UsersService } from '../../services/users.service';
+import { UserDetailDialog, UserDetailDialogData } from '../../components/user-detail-dialog/user-detail-dialog';
 
 import type { UserDto, PaginatedResponse } from '@repo/shared';
 import { UserCreateUpdateForm } from '../../components/user-create-update-form/user-create-update-form';
@@ -32,6 +34,7 @@ import { UserCreateUpdateForm } from '../../components/user-create-update-form/u
 export class UserListPage {
   private usersService = inject(UsersService);
   private destroyRef = inject(DestroyRef);
+  private dialog = inject(MatDialog);
 
   // Table columns
   displayedColumns = ['id', 'name', 'email', 'role'];
@@ -103,10 +106,13 @@ export class UserListPage {
     this.searchQuery.set(query);
   }
 
-  // Handle row click - will open dialog
-  onRowClick(user: UserDto): void {
-    console.log('User clicked:', user);
-    // TODO: Open user details dialog
+  // Open user detail dialog
+  openUserDetail(user: UserDto, event: Event): void {
+    event.stopPropagation(); // Prevent row click if needed
+    this.dialog.open<UserDetailDialog, UserDetailDialogData>(UserDetailDialog, {
+      data: { userId: user.id },
+      width: '400px',
+    });
   }
 
   // Reload users list (called after user creation)

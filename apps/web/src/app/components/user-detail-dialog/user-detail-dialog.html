@@ -1,1 +1,88 @@
-<p>user-detail-dialog works!</p>
+<h2 mat-dialog-title>
+  @if (loading()) {
+    Loading...
+  } @else if (user()) {
+    {{ user()!.firstName }} {{ user()!.lastName }}
+  } @else {
+    User Details
+  }
+</h2>
+
+<mat-dialog-content>
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error-container">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (!loading() && user()) {
+    <div class="user-details">
+      <div class="detail-row">
+        <mat-icon>person</mat-icon>
+        <div class="detail-content">
+          <span class="label">Full Name</span>
+          <span class="value">{{ user()!.firstName }} {{ user()!.lastName }}</span>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="detail-row">
+        <mat-icon>email</mat-icon>
+        <div class="detail-content">
+          <span class="label">Email</span>
+          <span class="value">{{ user()!.email }}</span>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="detail-row">
+        <mat-icon>phone</mat-icon>
+        <div class="detail-content">
+          <span class="label">Phone</span>
+          <span class="value">{{ user()!.phoneNumber || '—' }}</span>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="detail-row">
+        <mat-icon>cake</mat-icon>
+        <div class="detail-content">
+          <span class="label">Birth Date</span>
+          <span class="value">
+            @if (user()!.birthDate) {
+              {{ user()!.birthDate | date:'longDate' }}
+            } @else {
+              —
+            }
+          </span>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="detail-row">
+        <mat-icon>badge</mat-icon>
+        <div class="detail-content">
+          <span class="label">Role</span>
+          <span class="value role-badge" [class]="user()!.role">
+            {{ user()!.role | titlecase }}
+          </span>
+        </div>
+      </div>
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Close</button>
+</mat-dialog-actions>
