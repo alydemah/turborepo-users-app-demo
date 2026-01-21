@@ -27,7 +27,7 @@
     "@nestjs/passport": "^11.0.0",
     "@nestjs/platform-express": "^11.0.1",
     "@repo/shared": "workspace:*",
-    "@repo/typescript-config": "workspaces:*",
+    "@repo/typescript-config": "workspace:*",
     "cookie-parser": "^1.4.7",
     "nest-winston": "^1.10.2",
     "passport": "^0.7.0",
